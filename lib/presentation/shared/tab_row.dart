@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
+import 'scale_down_row.dart';
 
 class TabRow extends StatelessWidget {
   final List<String> tabs;
@@ -18,15 +19,14 @@ class TabRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return ScaleDownRow(
       children: [
         for (int i = 0; i < tabs.length; i++)
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => onChanged(i),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 6),
               child: Text(
                 tabs[i],
                 style: AppTextStyles.tab.copyWith(

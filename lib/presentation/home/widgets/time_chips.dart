@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../shared/scale_down_row.dart';
 
 class TimeChips extends StatelessWidget {
   final List<String> times;
@@ -16,8 +17,7 @@ class TimeChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return ScaleDownRow(
       children: [
         for (int i = 0; i < times.length; i++)
           GestureDetector(
